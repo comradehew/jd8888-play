@@ -5,7 +5,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   try { b = await request.json(); } catch (e) { return new Response("bad", { status: 400, headers: cors }); }
   const s = (v, n) => String(v || "").slice(0, n);
   const kind = s(b.kind, 12);
-  if (!/^(view|tap|step)$/.test(kind)) return new Response("bad", { status: 400, headers: cors });
+  if (!/^(view|tap|step|env|alive|leave|back)$/.test(kind)) return new Response("bad", { status: 400, headers: cors });
   const cid = s(b.click_id, 200), source = s(b.source, 40);
   let firstTap = false;
   if (kind === "tap" && cid) {
