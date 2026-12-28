@@ -27,7 +27,8 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0E0
 h1{font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.08;letter-spacing:-.02em}h1 em{font-style:normal;color:#FFCF33}
 .wait p{margin-top:14px;color:#E6DEFF}.wait p b{color:#fff}
 .run{height:8px;margin-top:26px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-.run u{display:block;height:100%;border-radius:99px;background:#FFCF33;transform:translateX(-96%);animation:r 20s cubic-bezier(.1,.7,.3,1) forwards}@keyframes r{to{transform:translateX(-8%)}}
+.run u{display:block;height:100%;border-radius:99px;background:#FFCF33;transform:translateX(-100%)}
+.o b{font-weight:800;font-variant-numeric:tabular-nums}
 .btn{display:none;align-items:center;justify-content:center;min-height:60px;margin-top:24px;border-radius:999px;background:linear-gradient(180deg,#FFE066,#FFC21A 55%,#F29B0A);color:#2B1400;font-weight:800;font-size:20px;text-decoration:none}
 .slow .btn,.ask .btn{display:flex}.ask .run,.ask .o{display:none}
 footer{flex:none;padding:7px 14px 8px;background:#1E0B4B;color:#C9BEEA;font-size:12px;line-height:1.3;text-align:center}footer b{color:#fff}
@@ -70,12 +71,37 @@ footer{flex:none;padding:7px 14px 8px;background:#1E0B4B;color:#C9BEEA;font-size
   var url = C.join + "&src=start", loaded = false, shown = false, touched = false, frame;
   full.href = url;
   function onScreen() { if (loaded && !shown && document.visibilityState !== "hidden") { shown = true; log("form", "go|open|" + secs()); } }
+  /* The bar fills at the speed of the phone's connection, and the seconds are read off the bar.
+     The form's own loading can't be seen from here, only the moment it is loaded: the bar then runs to full. */
+  var bar = m.querySelector(".run u"), line = m.querySelector(".o"), FULL = 0.94, total, ticking, last, anim;
+  function guess() {
+    var c = navigator.connection || {}, e = c.effectiveType || "";
+    return /2g/.test(e) ? 20 : e === "3g" ? 13 : e === "4g" ? (c.downlink >= 5 ? 8 : 10) : 12;
+  }
+  function at(p) { return { transform: "translateX(" + (p * 100 - 100) + "%)" }; }
+  function run(to, secs, ease) { var from = where(); if (anim) anim.cancel(); anim = bar.animate([at(from), at(to)], { duration: secs * 1000, easing: ease, fill: "forwards" }); }
+  function where() { var w = bar.offsetWidth, t = getComputedStyle(bar).transform.match(/\(([^)]+)\)/); return w ? 1 + (t ? +t[1].split(",")[4] : 0) / w : 0; }
+  function tick() {
+    var n = Math.min(total, Math.ceil(total * (1 - where() / FULL) - 0.02));
+    if (n === last) return;
+    last = n; line.innerHTML = n > 0 ? "Ready in about <b>" + n + "</b> second" + (n === 1 ? "" : "s") : "Adding the final touches…";
+  }
+  function count() {
+    total = guess(); run(FULL, total, "linear"); tick();
+    ticking = setInterval(function () {
+      if (m.classList.contains("up")) { clearInterval(ticking); return; }
+      if (!ready && Date.now() - t0 > total * 1000 + 100 && !late) { late = true; run(0.99, 30, "ease-out"); }
+      tick();
+    }, 100);
+  }
+  var ready = false, late = false;
   function start() {
-    m.classList.remove("ask"); t0 = Date.now();
+    m.classList.remove("ask"); t0 = Date.now(); count();
     frame = document.createElement("iframe");
     frame.title = "JD8888 sign-up form"; frame.allow = "autoplay; fullscreen; clipboard-write; payment";
     frame.addEventListener("load", function () {
-      if (loaded) return;
+      if (loaded || ready) return;
+      ready = true; run(1, 0.5, "ease-out");
       setTimeout(function () { loaded = true; m.classList.add("up"); m.classList.remove("slow"); log("form", "go|up|" + secs()); onScreen(); }, 600);
     });
     frame.src = url;
