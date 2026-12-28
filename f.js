@@ -1,8 +1,10 @@
 /* The casino's own register form, opened on this page and loading while the visitor still reads.
    It is the real form in a frame: this page can't see or store anything typed in it.
-   After the press, one card asks for a WhatsApp number, with a Skip. It shows once.
+   After the press, a card asks for a WhatsApp number. A number goes straight on to the form.
+   Skip asks once more, with a full-size skip beside the number box. That skip goes to the form.
    Counted in hits as kind "form", each with the seconds since the press:
-   up (form loaded), open (form on screen: how), ask, type, bad, gave, kept or lost, skip, hi, in, shut, full. */
+   up (form loaded), open (form on screen: how), ask, type, bad, gave, kept or lost, skip, in, shut, full.
+   The three cards are wait (first), sure (after Skip) and left (after closing without an answer). */
 (function () {
   "use strict";
   var C = window.JD_CONFIG || {}, JOIN = C.join, WAIT = 3000;
@@ -11,8 +13,8 @@
   try { d = JSON.parse(sessionStorage.getItem("jdb") || "{}") || {}; } catch (e) {}
   var URL_ = JOIN + (JOIN.indexOf("?") < 0 ? "?" : "&") + "src=bonus-in" + (d.b ? "-" + encodeURIComponent(d.b) : "");
   var net = navigator.connection || {}, thin = net.saveData || /2g/.test(net.effectiveType || "");
-  var box, frame, open = false, loaded = false, t0 = 0, touched = false, slow = 0, auto = 0, READ = 8000, asking = false, asked = false, page = document.documentElement, gave = false, busy = false, left = false, sheet, typed = {};
-  var LINE = "256791199999", SMALL = "JD8888 will WhatsApp you. STOP ends it. 25+";
+  var box, frame, open = false, loaded = false, t0 = 0, touched = false, slow = 0, asking = false, asked = false, page = document.documentElement, gave = false, left = false, sheet, typed = {};
+  var SMALL = "JD8888 will WhatsApp you. STOP ends it. 25+";
 
   function send(val) {
     var p = { kind: "form", page: location.pathname, zone: d.z || "", subzone: d.sz || "", ad: d.b || "", zone_type: d.s || "", click_id: d.pa || "", src: ((C.v || "") + "|" + val).slice(0, 60), campaign: d.c || "", source: d.src || d.utm_source || (d.pa ? "propellerads" : "direct") };
@@ -33,7 +35,7 @@
     ".jh{width:100%;max-width:360px;margin:0 auto;text-align:left;font:400 16px/1.45 Archivo,system-ui,sans-serif;color:#E6DEFF}.jh h2{margin:0;font-weight:800;font-size:min(25px,6.8vw);line-height:1.12;letter-spacing:-.01em;color:#fff}.jh p{margin:10px 0 0;font-size:18px;line-height:1.4;color:#E6DEFF}" +
     ".jh label{display:flex;align-items:center;margin-top:18px;height:58px;border-radius:16px;background:#fff;color:#1E0B4B;overflow:hidden}.jh label span{flex:none;padding:0 4px 0 16px;font-weight:800;font-size:19px}.jh input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:#1E0B4B;font:800 19px Archivo,system-ui,sans-serif;padding:0 12px 0 4px}.jh input::placeholder{color:#8D83AB;font-weight:400}.jh label.bad{box-shadow:0 0 0 3px #FF6B6B}" +
     "#jf .jh button,#js .jh button{display:block;width:100%;height:auto;min-height:58px;margin-top:12px;border:0;border-radius:999px;background:linear-gradient(180deg,#FFE066,#FFC21A 55%,#F29B0A);color:#2B1400;font:800 20px Archivo,system-ui,sans-serif;cursor:pointer}#jf .jh button.no,#js .jh button.no{min-height:48px;margin-top:6px;background:none;color:#fff;font-weight:600;font-size:16px;text-decoration:underline}.jh small{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:#C9BEEA}" +
-    ".jh a.hi{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:18px;border-radius:999px;background:#25D366;color:#06310F;font:800 19px Archivo,system-ui,sans-serif;text-decoration:none}" +
+    "#jf .jh.s button.no{min-height:58px;margin-top:12px;border:2px solid #fff;font-weight:800;font-size:19px;text-decoration:none}#jf.s2 .jt{display:none}#jf.q .fp{display:none}#jf .jt b.v{margin-bottom:6px;font-weight:800;font-size:22px;color:#fff}" +
     "#jf .jl{justify-content:flex-start;padding:26px 22px 16px;overflow:auto}#jf .jt{width:100%;max-width:360px;margin:0 auto 26px;text-align:left}#jf .jt b{display:block;font-weight:600;font-size:15px;color:#E6DEFF}#jf .jr{width:100%;margin-top:10px}#jf .fp{margin-top:14px}" +
     "#js{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:26px 22px 22px;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#2C1470,#160639);box-shadow:0 -20px 60px rgba(0,0,0,.6)}";
 
@@ -41,7 +43,7 @@
     if (box) return;
     document.head.appendChild(css);
     box = document.createElement("div"); box.id = "jf"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Register"); box.setAttribute("aria-hidden", "true");
-    box.innerHTML = '<div class="jb"><b>JD<i>8888</i></b><span>5K free to play</span><small>25+</small><button type="button" aria-label="Close">×</button></div><div class="jw"><div class="jl"><div class="jt"><b>Your form is opening…</b><div class="jr"><u></u></div><a class="fp">Open it on a full page</a></div></div></div>';
+    box.innerHTML = '<div class="jb"><b>JD<i>8888</i></b><span>5K free to play</span><small>25+</small><button type="button" aria-label="Close">×</button></div><div class="jw"><div class="jl"><div class="jt"><b class="o">Your form is opening…</b><div class="jr"><u></u></div><a class="fp">Open it on a full page</a></div></div></div>';
     frame = document.createElement("iframe");
     frame.title = "JD8888 register"; frame.allow = "autoplay; fullscreen; clipboard-write; payment";
     frame.addEventListener("load", function () { if (loaded) return; loaded = true; if (open) up(); });
@@ -52,21 +54,15 @@
     box.querySelector(".fp").href = URL_;
     box.querySelector(".fp").addEventListener("click", function () { send("full|" + secs()); });
   }
-  /* The card stays 8 seconds from the press, so it can be read. Then the form takes over by itself.
-     Someone typing a number is never interrupted: the form waits for him. */
+  /* The form never opens over a card: only a number or the second Skip lets it through. */
   function up() {
     clearTimeout(slow); box.classList.remove("slow"); send("up|" + secs());
-    if (!asking) { reveal("load"); return; }
-    ready();
-    if (!busy) auto = setTimeout(function () { if (!busy && open && asking) { asking = false; hideCard(); reveal("auto"); } }, Math.max(0, READ - (Date.now() - t0)));
+    if (asking) { box.querySelector(".jt b.o").textContent = "Your form is ready."; box.querySelector(".jr").style.display = "none"; }
+    else reveal("load");
   }
-  function ready() {
-    var n = box.querySelector(".no:not(.go)");
-    box.querySelector(".jt b").textContent = "Your form is ready."; box.querySelector(".jr").style.display = "none";
-    if (n) n.textContent = "Open my form";
-  }
-  function reveal(how) { clearTimeout(auto); if (!box.classList.contains("up")) { box.classList.add("up"); send("open|" + secs() + "|" + how); } }
-  function hideCard() { var h = box.querySelector(".jh"); if (h) h.remove(); }
+  function reveal(how) { if (!box.classList.contains("up")) { box.classList.add("up"); send("open|" + secs() + "|" + how); } }
+  function hideCard() { var h = box.querySelector(".jh"); if (h) h.remove(); box.classList.remove("q", "s2"); }
+  function through(how) { asking = false; hideCard(); if (loaded) reveal(how); }
 
   /* A number is kept on the phone until the server says it is saved, and sent again if the network drops. */
   var Q = "jdl", safe = {};
@@ -94,51 +90,60 @@
     "5k": ["Your table is warming up.", "Game tips", "Your table is still warm."]
   }[K];
   var WORDS = {
-    wait: [P[0], P[1] + ", tournaments, gifts.<br>Your VIP manager on WhatsApp.", "Join the VIP line", "Skip"],
-    left: [P[2], "Your VIP manager sends the link<br>and gets you in.", "Send my link", "No thanks"]
+    wait: [P[0], P[1] + ", tournaments, gifts.<br>Your VIP manager on WhatsApp.", "Skip"],
+    sure: ["You sure? You'll miss:", "🎯 " + P[1] + " as you play<br>🏆 Tournaments before they start<br>🎁 Gifts as they drop", "Skip, take me to sign up"],
+    left: [P[2], P[1] + ", tournaments, gifts.<br>Your VIP manager on WhatsApp.", "No thanks"]
   };
   function card(into, kind) {
     var w = WORDS[kind], h = document.createElement("form");
-    h.className = "jh"; h.noValidate = true;
-    h.innerHTML = "<h2>" + w[0] + "</h2><p>" + w[1] + '</p><label><span>+256</span><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp number" aria-label="Your WhatsApp number"></label><button type="submit">' + w[2] + '</button><button type="button" class="no">' + w[3] + "</button><small>" + SMALL + "</small>";
+    h.className = "jh" + (kind === "sure" ? " s" : ""); h.noValidate = true;
+    h.innerHTML = "<h2>" + w[0] + "</h2><p>" + w[1] + '</p><label><span>+256</span><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp number" aria-label="Your WhatsApp number"></label><button type="submit">Join the VIP line</button><button type="button" class="no">' + w[2] + "</button><small>" + SMALL + "</small>";
     var i = h.querySelector("input");
-    i.addEventListener("focus", function () { if (kind === "wait") { busy = true; clearTimeout(auto); } });
     i.addEventListener("input", function () { h.querySelector("label").classList.remove("bad"); if (!typed[kind]) { typed[kind] = 1; send("type|" + kind + "|" + secs()); } });
     h.addEventListener("submit", function (e) {
       e.preventDefault();
       var m = i.value.replace(/[^0-9]/g, "").replace(/^(256|0)/, "");
       if (!/^7[0-9]{8}$/.test(m)) { h.querySelector("label").classList.add("bad"); send("bad|" + kind + "|" + m.length); i.focus(); return; }
-      gave = true; send("gave|" + kind + "|" + secs());
+      gave = true; send("gave|" + kind + "|" + secs()); i.blur();
       keep({ lid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name: "", phone: "+256" + m, deposit: kind + "-" + K, card: kind, page_v: C.v || K, secs: secs(), conn: [net.effectiveType || "", net.downlink == null ? "" : net.downlink].join(" ").trim(), consent: SMALL, source: d.src || d.utm_source || "direct", campaign: d.c || "", ad: d.b || "", zone: d.z || "", subzone: d.sz || "", site: d.s || "", click_id: d.pa || "", page: location.pathname });
-      var hi = '<a class="hi" target="_blank" rel="noopener" href="https://wa.me/' + LINE + "?text=" + encodeURIComponent("Hi, I want my VIP manager.") + '">Say hi on WhatsApp</a>';
-      h.innerHTML = "<h2>You're on the VIP line.</h2><p>Say hi to your VIP manager.<br>Save the number as JD8888 VIP.</p>" + (kind === "wait" ? '<button type="button" class="go">Open my form</button>' + hi : hi + '<button type="button" class="no go">Close</button>');
-      h.querySelector(".hi").addEventListener("click", function () { send("hi|" + kind + "|" + secs()); });
-      h.querySelector(".go").addEventListener("click", done);
+      box.querySelector(".jb span").textContent = "You're on the VIP line ✓";
+      var v = document.createElement("b"); v.className = "v"; v.textContent = "You're on the VIP line ✓"; box.querySelector(".jt").insertBefore(v, box.querySelector(".jt b"));
+      if (kind === "left") { sheet.remove(); enter(); } else through("gave");
     });
-    function done() { busy = false; if (kind === "left") { sheet.remove(); return; } asking = false; clearTimeout(auto); h.remove(); if (loaded) reveal(gave ? "gave" : "skip"); }
-    h.querySelector(".no").addEventListener("click", function () { send("skip|" + kind + "|" + secs()); done(); });
+    h.querySelector(".no").addEventListener("click", function () {
+      send("skip|" + kind + "|" + secs());
+      if (kind === "wait") { h.remove(); ask("sure"); } else if (kind === "sure") through("skip"); else sheet.remove();
+    });
     into.appendChild(h);
     return h;
+  }
+  function ask(kind) {
+    asking = true; box.classList.add("q"); box.classList.toggle("s2", kind === "sure");
+    var h = card(box.querySelector(".jl"), kind);
+    box.querySelector(".jl").scrollTop = 0; send("ask|" + kind);
   }
   function show(ev) {
     if (ev.metaKey || ev.ctrlKey || ev.button) return;
     ev.preventDefault();
+    enter();
+  }
+  function enter() {
     if (open) return;
     build(); open = true; t0 = Date.now(); touched = false;
     try { history.pushState({ jf: 1 }, ""); } catch (e) {}
     box.setAttribute("aria-hidden", "false"); box.classList.add("on"); page.classList.add("jo");
-    if (!asked && !gave) { asked = asking = true; card(box.querySelector(".jl"), "wait"); send("ask|wait"); }
+    if (!asked && !gave) { asked = true; ask("wait"); }
     slow = setTimeout(function () { if (!loaded) box.classList.add("slow"); }, 15000);
     if (loaded) up();
   }
   function shut() {
     if (!open) return;
-    open = false; clearTimeout(slow); clearTimeout(auto); if (sheet) sheet.remove(); if (asking) { asking = busy = false; hideCard(); }
+    open = false; clearTimeout(slow); if (sheet) sheet.remove(); var unanswered = asking; if (asking) { asking = false; hideCard(); }
     box.setAttribute("aria-hidden", "true"); box.classList.remove("on"); page.classList.remove("jo");
     send("shut|" + secs() + (touched ? "|in" : box.classList.contains("up") ? "|form" : "|wait"));
     /* The page puts its buttons back and s.js logs "back" with the seconds, as after the old way out. */
     window.dispatchEvent(new Event("pageshow"));
-    if (!gave && !left) { left = true; sheet = document.createElement("div"); sheet.id = "js"; card(sheet, "left"); document.body.appendChild(sheet); send("ask|left"); }
+    if (unanswered && !left) { left = true; sheet = document.createElement("div"); sheet.id = "js"; card(sheet, "left"); document.body.appendChild(sheet); send("ask|left"); }
   }
   window.addEventListener("popstate", shut);
   window.addEventListener("blur", function () {
