@@ -90,7 +90,8 @@ footer{flex:none;padding:7px 14px 8px;background:#1E0B4B;color:#C9BEEA;font-size
     if (!frame) { e.preventDefault(); start(); return; }
     log("form", "go|full|" + secs());
   });
-  start();
+  /* The form is about 1.3 MB. A phone on data saver is asked first. */
+  if ((navigator.connection || {}).saveData) m.classList.add("ask"); else start();
 })();
 </script>
 <script src="../s.js" defer></script>
