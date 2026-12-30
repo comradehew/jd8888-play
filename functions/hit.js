@@ -1,6 +1,7 @@
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept" };
 export const onRequestOptions = () => new Response(null, { headers: cors });
 export async function onRequestPost({ request, env, waitUntil }) {
+  if (Number(request.headers.get("Content-Length")) > 8192) return new Response("too big", { status: 413, headers: cors });
   let b = {};
   try { b = await request.json(); } catch (e) { return new Response("bad", { status: 400, headers: cors }); }
   const s = (v, n) => String(v || "").slice(0, n);
