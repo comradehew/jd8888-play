@@ -21,9 +21,8 @@
     try { fetch(C.hits, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: body }); } catch (e) {}
   }
 
-  /* 1. Connection and device class, once per page load. Not on /start/, to save log space. */
+  /* 1. Connection and device class, once per page load. */
   (function () {
-    if (V === "go") return;
     var n = navigator, c = n.connection || n.mozConnection || n.webkitConnection || {}, t = {};
     try { t = performance.getEntriesByType("navigation")[0] || {}; } catch (e) {}
     send("env", [c.effectiveType || "", c.downlink == null ? "" : c.downlink, c.rtt == null ? "" : c.rtt, n.deviceMemory || "", (window.innerWidth || 0) + "x" + (window.innerHeight || 0), c.saveData ? 1 : 0, Math.round(t.responseStart || 0), Math.round(t.domInteractive || 0)].join("|"));
