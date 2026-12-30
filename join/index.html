@@ -3,74 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JD8888: sign up, step 1 of 2</title>
-<meta name="description" content="Sign up on JD8888. 25+ only.">
+<title>JD8888 sign up</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1E0B4B">
 <style>
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;font:400 17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(../fonts/archivo-latin-800-normal.woff2) format("woff2")}
-h1,.word,.btn,.st{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800}
-.wrap{width:100%;max-width:460px;margin:0 auto;padding:0 16px}
-.top{background:#1E0B4B;color:#fff}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
-.word{display:flex;align-items:center;gap:8px;font-size:22px}.word svg{width:27px;height:19px}.word i{font-style:normal;color:#FFCF33}
-.age{padding:4px 11px;border-radius:99px;background:#FFCF33;color:#2B1400;font-weight:800;font-size:14px}
-h1{letter-spacing:-.02em;line-height:1.1}
-label{display:block;font-weight:600;font-size:15px}
-.box{display:flex;align-items:center;height:54px;margin-top:5px;border-radius:12px;background:#fff;border:2px solid #B9AEDD;color:#1E0B4B;overflow:hidden}
+h1,.word,.btn{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800}
+.wrap{width:100%;max-width:440px;margin:0 auto;padding:0 20px}
+.top{background:#1E0B4B;color:#fff}.word{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;font-size:25px}.word svg{width:31px;height:22px}.word i{font-style:normal;color:#FFCF33}
+main{flex:1}h1{letter-spacing:-.02em;line-height:1.08;text-align:center}
+.box{display:flex;align-items:center;height:62px;border-radius:14px;background:#fff;border:2px solid #B9AEDD;color:#1E0B4B;overflow:hidden}
 .box:focus-within{border-color:#6A25D9;box-shadow:0 0 0 3px rgba(106,37,217,.25)}.box.bad{border-color:#D3222A}
-.box b{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 12px;background:#ECE7FA;font-weight:700;font-size:18px}
-.box input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:#1E0B4B;font:600 18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 14px}
+.box b{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 13px;background:#ECE7FA;font-weight:700;font-size:20px}
+.box input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:#1E0B4B;font:600 20px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 15px}
 .box input::placeholder{color:#6F6692;font-weight:400}
-.e{min-height:21px;padding-top:2px;font-size:14px;line-height:19px;font-weight:600}
+.e{min-height:24px;padding:2px 4px 0;font-size:15px;line-height:20px;font-weight:600}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;font-size:20px;text-decoration:none;cursor:pointer}
-.ok{margin-top:10px;font-size:14px;line-height:1.4}
-footer.wrap{padding:20px 16px 28px;font-size:12.5px;line-height:1.45}footer p+p{margin-top:6px}
-#two{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;visibility:hidden;background:#0E0628;color:#fff}#two.on{visibility:visible}html.s2,html.s2 body{overflow:hidden}
-#two .word{gap:0}#two .top .wrap{max-width:none}#two .top span{flex:1;padding-left:12px;font-size:15px;color:#E6DEFF;white-space:nowrap}
-#m{position:relative;flex:1;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0E0628}
-.wait{position:absolute;inset:0;z-index:2;padding:32px 22px;overflow:auto;background:linear-gradient(180deg,#24105A,#0E0628)}.wait>*{max-width:400px;margin-left:auto;margin-right:auto}.up .wait{display:none}
-.wait h1{font-size:clamp(28px,8.4vw,36px)}.wait p{margin-top:13px;color:#E6DEFF}.wait p b{color:#fff}
-.run{height:8px;margin-top:24px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.run u{display:block;height:100%;border-radius:99px;background:#FFCF33;transform:translateX(-100%)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border:0;font-size:23px;text-decoration:none;cursor:pointer}
+footer{padding-bottom:18px!important;font-size:12.5px;line-height:1.5;text-align:center}
+#two{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;visibility:hidden;background:#1E0B4B;color:#fff}#two.on{visibility:visible}html.s2,html.s2 body{overflow:hidden}
+#m{position:relative;flex:1;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1E0B4B}
+.wait{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 40px;background:#1E0B4B;text-align:center}.up .wait{display:none}
+.wait>*{width:100%;max-width:360px;margin-left:auto;margin-right:auto}.o{margin-top:12px;font-size:18px;color:#E6DEFF;font-variant-numeric:tabular-nums}
+.run{height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}.run u{display:block;height:100%;border-radius:99px;background:#FFCF33;transform:translateX(-100%)}
 #full{display:none;margin-top:22px;border-radius:99px;background:#FFC21A;color:#2B1400}.slow #full,.ask #full{display:flex}.ask .run,.ask .o{display:none}
-.foot{flex:none;padding:7px 14px 8px;background:#1E0B4B;color:#C9BEEA;font-size:12px;line-height:1.3;text-align:center}.foot b{color:#fff}
+.foot{flex:none;padding:5px 12px 6px;color:#C9BEEA;font-size:12px;line-height:1.3;text-align:center}
 body{background:#F3F0FB;color:#241650}
-.st{margin-top:22px;color:#5A1FC0;font-size:15px}h1.t{margin-top:4px;font-size:30px}
-.card{margin-top:16px;padding:18px 16px 16px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(30,11,75,.16)}
-.e{color:#B3121B}.btn{margin-top:6px;border-radius:12px;background:#4A17A8;color:#fff}.btn:active{background:#38107F}
-.ok{color:#4A3F6E}.next{margin-top:14px;font-size:15px;color:#241650}
-footer{color:#544A78}footer b{color:#241650}footer a{color:inherit}
+h1{margin:34px 0 22px;font-size:36px}
+.e{color:#B3121B}.btn{border-radius:14px;background:#4A17A8;color:#fff}.btn:active{background:#38107F}
+footer{color:#544A78}footer a{color:inherit}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="word"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24 L1 6 L11 14 L20 2 L29 14 L39 6 L37 24 Z" fill="#FFCF33"/><rect x="3" y="24" width="34" height="3.5" rx="1.5" fill="#FFCF33"/></svg><span>JD<i>8888</i></span></span><strong class="age">25+</strong></div></header>
+<header class="top"><p class="word"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24 L1 6 L11 14 L20 2 L29 14 L39 6 L37 24 Z" fill="#FFCF33"/><rect x="3" y="24" width="34" height="3.5" rx="1.5" fill="#FFCF33"/></svg><span>JD<i>8888</i></span></p></header>
 <main class="wrap">
-<p class="st">Step 1 of 2</p>
-<h1 class="t">Sign up on JD8888</h1>
-<div class="card"><form id="f" novalidate>
-<label for="n">Your name</label><div class="box"><input id="n" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" aria-describedby="ne" required></div><p class="e" id="ne" role="alert"></p>
-<label for="p">Phone number</label><div class="box"><b>+256</b><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="7XX XXX XXX" aria-describedby="pe" required></div><p class="e" id="pe" role="alert"></p>
-<div class="trap" aria-hidden="true"><label for="w">Website</label><input id="w" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<h1>Sign up</h1>
+<form id="f" novalidate>
+<div class="box"><input id="n" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Your name" aria-label="Your name" aria-describedby="ne" required></div><p class="e" id="ne" role="alert"></p>
+<div class="box"><b>+256</b><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number" aria-label="Phone number" aria-describedby="pe" required></div><p class="e" id="pe" role="alert"></p>
+<div class="trap" aria-hidden="true"><input id="w" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div id="ts" class="trap"></div>
 <button class="btn" type="submit">Next</button>
-<p class="ok">JD8888's team will contact you on this number, on WhatsApp or by SMS, about your account and offers. Reply STOP to end it.</p>
-</form></div>
-<p class="next"><b>Step 2:</b> choose your username and password on JD8888's own form.</p>
+</form>
 </main>
-<footer class="wrap"><p><b>25+ only.</b> Gambling can be addictive. Play only with money you can afford to lose.</p><p>Cloudflare checks this form for bots. <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Privacy</a></p></footer>
+<footer class="wrap"><p>JD8888 will WhatsApp or text you on this number.</p><p>25+. Gambling can be addictive. <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Privacy</a></p></footer>
 <div id="two" aria-hidden="true">
-<div class="top"><div class="wrap"><b class="word">JD<i>8888</i></b><span>Step 2 of 2</span><strong class="age">25+</strong></div></div>
 <div id="m"><section class="wait">
-<h1>Now choose your username and password.</h1>
-<p>This is JD8888's own sign-up form. It opens your account.</p>
-<p><b>Password:</b> capital and small letters, plus a number. At least 6.</p>
 <div class="run"><u></u></div>
-<p class="o">The sign-up form is opening…</p>
-<a class="btn" id="full">Open the sign-up form</a>
+<p class="o">Opening…</p>
+<a class="btn" id="full">Open the form</a>
 </section></div>
-<p class="foot"><b>25+ only.</b> Gambling can be addictive. Play only with money you can afford to lose.</p>
+<p class="foot">25+. Gambling can be addictive.</p>
 </div>
 <script>
 /* Step 1 asks for a name and a Ugandan mobile number. Step 2 is the casino's own sign-up form in a frame:
@@ -83,7 +68,7 @@ footer{color:#544A78}footer b{color:#241650}footer a{color:inherit}
 (function () {
   "use strict";
   var V = "join", JOIN = "https://goldentripod.bet/sign-up?invite_code=8Ei62oMqIaXU&src=join", KEY = "0x4AAAAAAHJUBNHaRiGXyyMA";
-  var CONSENT = "JD8888's team will contact you on this number, on WhatsApp or by SMS, about your account and offers. Reply STOP to end it.";
+  var CONSENT = "JD8888 will WhatsApp or text you on this number.";
   var C = window.JD_CONFIG = { hits: "/hit", v: V };
   var KEYS = ["src", "pa", "exo", "z", "sz", "c", "b", "s", "utm_source", "utm_medium", "utm_campaign", "utm_content"];
   var TEST = location.hostname !== "jd8888ug.pages.dev", q = new URLSearchParams(location.search), mode = TEST ? q.get("check") || "" : "", d = {};
@@ -135,8 +120,8 @@ footer{color:#544A78}footer b{color:#241650}footer a{color:inherit}
     if (gone) return;
     var name = nm.value.trim().replace(/\s+/g, " "), num = ph.value.replace(/\D/g, "").replace(/^(00)?256/, "").replace(/^0/, "");
     var n1 = name.replace(/[\s\d!-@\[-`{-~]/g, "").length < 2, p1 = !/^7\d{8}$/.test(num);
-    wrong(nm, n1 ? (name ? "Enter your real name." : "Enter your name.") : "");
-    wrong(ph, p1 ? (num ? "Check the number: 9 digits after +256, starting with 7." : "Enter your phone number.") : "");
+    wrong(nm, n1 ? "Enter your name" : "");
+    wrong(ph, p1 ? (num ? "Check the number" : "Enter your number") : "");
     if (n1) f("bad|name|" + name.length);
     if (p1) f("bad|phone|" + num.length + "|" + (num.charAt(0) || "-"));
     if (n1 || p1) { ours = true; (n1 ? nm : ph).focus(); ours = false; return; }
@@ -240,7 +225,7 @@ footer{color:#544A78}footer b{color:#241650}footer a{color:inherit}
       if (n < 1 && !late) { late = true; run(0.99, 30, "ease-out"); }
       if (n === last || (late && last === 0)) return;
       last = late ? 0 : n;
-      line.innerHTML = late ? "Adding the final touches…" : "Ready in about <b>" + n + "</b> second" + (n === 1 ? "" : "s");
+      line.textContent = late ? "Opening…" : "Opening… " + n;
     }, 100);
   }
 
