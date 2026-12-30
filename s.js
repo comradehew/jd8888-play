@@ -1,5 +1,6 @@
 /* Page signals for the JD8888 pages. Counts only: how long a visitor stays,
-   whether someone who pressed a button comes back, and what connection they are on.
+   whether someone who pressed a button comes back, and what connection they are on;
+   on /start/ also a scrambled mark for the network address and the name of the site they came from.
    Nothing typed by the visitor is read or sent. Loaded with defer, after the page's own script. */
 (function () {
   "use strict";
@@ -28,10 +29,20 @@
     send("env", [c.effectiveType || "", c.downlink == null ? "" : c.downlink, c.rtt == null ? "" : c.rtt, n.deviceMemory || "", (window.innerWidth || 0) + "x" + (window.innerHeight || 0), c.saveData ? 1 : 0, Math.round(t.responseStart || 0), Math.round(t.domInteractive || 0)].join("|"));
   })();
 
-  /* 2. Still open at 3, 10 and 30 seconds of time on screen, and the time on screen when they leave. */
+  /* On /start/ only: the network the visit came over (the server fills it in) and the site it came from, name only. */
+  if (V === "go") {
+    send("net", "");
+    (function () {
+      var h = "";
+      try { h = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+      send("ref", h.slice(0, 50) || "none");
+    })();
+  }
+
+  /* 2. Still open at 3, 10 and 30 seconds of time on screen, 60 and 120 too on /start/, and the time on screen when they leave. */
   function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
   var since = document.visibilityState === "hidden" ? 0 : now();
-  var vis = 0, marks = [3, 10, 30], timer = 0, leaves = 0;
+  var vis = 0, marks = V === "go" ? [3, 10, 30, 60, 120] : [3, 10, 30], timer = 0, leaves = 0;
   function seen() { return vis + (since ? now() - since : 0); }
   function tick() {
     if (timer) { clearTimeout(timer); timer = 0; }
