@@ -244,8 +244,8 @@ footer{color:#544A78}footer b{color:#241650}footer a{color:inherit}
     }, 100);
   }
 
-  /* A reload after the number was given goes straight back to step 2. */
-  try { if (sessionStorage.getItem("jds2") === V) step2(); } catch (e) {}
+  /* A reload after the number was given goes straight back to step 2 (not on previews, so they can be tried again). */
+  try { if (!TEST && sessionStorage.getItem("jds2") === V) step2(); } catch (e) {}
 })();
 </script>
 <script src="../s.js" defer></script>
