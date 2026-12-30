@@ -121,12 +121,13 @@ footer{color:#C9BEEA}footer b{color:#fff}footer a{color:inherit}
   (function () { var h = ""; try { h = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {} log("ref", h.slice(0, 50) || "none"); })();
 
   /* How each box was filled: t typed, p pasted, a filled in by the phone, s by a script. The text itself is never logged. */
-  var how = { n: {}, p: {} }, taps = 0, tt = 0, armed = false;
+  var how = { n: {}, p: {} }, taps = 0, tt = 0, armed = false, ours = false;
   [nm, ph].forEach(function (i) {
-    i.addEventListener("focus", function () { if (!tt) { tt = Date.now(); f("touch|" + (i === nm ? "name" : "phone") + "|" + since(t0)); } arm(); });
+    function first() { if (!tt) { tt = Date.now(); f("touch|" + (i === nm ? "name" : "phone") + "|" + since(t0)); } arm(); }
+    i.addEventListener("focus", function () { if (!ours) first(); });
     i.addEventListener("input", function (e) {
       var k = !e.isTrusted ? "s" : /Paste|Drop/.test(e.inputType || "") ? "p" : !e.inputType || e.inputType === "insertReplacementText" ? "a" : "t", o = how[i.id];
-      o[k] = (o[k] || 0) + 1; wrong(i, "");
+      first(); o[k] = (o[k] || 0) + 1; wrong(i, "");
     });
   });
   document.addEventListener("pointerdown", function (e) { if (e.isTrusted) taps++; });
@@ -142,7 +143,7 @@ footer{color:#C9BEEA}footer b{color:#fff}footer a{color:inherit}
     wrong(ph, p1 ? (num ? "Check the number: 9 digits after +256, starting with 7." : "Enter your phone number.") : "");
     if (n1) f("bad|name|" + name.length);
     if (p1) f("bad|phone|" + num.length + "|" + (num.charAt(0) || "-"));
-    if (n1 || p1) { (n1 ? nm : ph).focus(); return; }
+    if (n1 || p1) { ours = true; (n1 ? nm : ph).focus(); ours = false; return; }
     var h = "n:" + filled(nm) + " p:" + filled(ph) + " x" + taps + (navigator.webdriver ? " wd" : "");
     f("gave|" + since(t0) + "|" + since(tt) + "|" + h);
     lead = { lid: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), page: location.pathname, page_v: V, name: name.slice(0, 80), phone: "+256" + num, trap: trap.value.slice(0, 80), how: h, secs_open: since(t0), secs_typing: since(tt), conn: [net.effectiveType || "", net.downlink == null ? "" : net.downlink].join(" ").trim(), source: source, campaign: d.c || "", ad: d.b || "", zone: d.z || "", subzone: d.sz || "", zone_type: d.s || "", click_id: d.pa || "", consent: CONSENT, token: token, err: err, mode: mode };
