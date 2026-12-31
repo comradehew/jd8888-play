@@ -40,7 +40,7 @@ footer{flex:none;padding:7px 14px 8px;background:#1E0B4B;color:#C9BEEA;font-size
   <section class="wait">
     <h1>用<em>中文</em>注册</h1>
     <div class="run"><u></u></div>
-    <p class="o">正在打开…</p>
+    <p class="o">加载中…</p>
     <a class="btn" id="full" href="https://goldentripod.bet/sign-up?invite_code=8Ei62oMqIaXU&amp;lang=zh-CN">打开注册表</a>
   </section>
 </main>
@@ -95,7 +95,7 @@ footer{flex:none;padding:7px 14px 8px;background:#1E0B4B;color:#C9BEEA;font-size
   function tick() {
     var n = Math.min(total, Math.ceil(total * (1 - where() / FULL) - 0.02));
     if (n === last) return;
-    last = n; line.innerHTML = n > 0 ? "约 <b>" + n + "</b> 秒后打开" : "马上就好…";
+    last = n; line.innerHTML = n > 0 ? "加载中，约 <b>" + n + "</b> 秒" : "马上就好…";
   }
   function count() {
     total = guess(); run(FULL, total, "linear"); tick();
