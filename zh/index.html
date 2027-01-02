@@ -41,14 +41,14 @@ footer{color:#544A78}footer a{color:inherit}
 <main class="wrap">
 <h1>注册</h1>
 <form id="f" novalidate>
-<div class="box"><input id="n" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="您的姓名" aria-label="您的姓名" aria-describedby="ne" required></div><p class="e" id="ne" role="alert"></p>
-<div class="box"><b>+256</b><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="手机号码" aria-label="手机号码" aria-describedby="pe" required></div><p class="e" id="pe" role="alert"></p>
+<div class="box"><b>微信</b><input id="x" name="wechat" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" placeholder="微信号或手机号" aria-label="微信号或手机号" aria-describedby="xe" required></div><p class="e" id="xe" role="alert"></p>
+<div class="box"><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="乌干达手机号（选填）" aria-label="乌干达手机号（选填）" aria-describedby="pe"></div><p class="e" id="pe" role="alert"></p>
 <div class="trap" aria-hidden="true"><input id="w" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div id="ts" class="trap"></div>
 <button class="btn" type="submit">下一步</button>
 </form>
 </main>
-<footer class="wrap"><p>JD8888 将通过 WhatsApp 或短信联系此号码。</p><p>25+。赌博会上瘾。<a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">隐私</a></p></footer>
+<footer class="wrap"><p>JD8888 将通过微信或此号码联系您。</p><p>25+。赌博会上瘾。<a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">隐私</a></p></footer>
 <div id="two" aria-hidden="true">
 <div id="m"><section class="wait">
 <div class="run"><u></u></div>
@@ -59,9 +59,9 @@ footer{color:#544A78}footer a{color:inherit}
 </div>
 <script>
 /* The Chinese copy of /join/: the same page and code in Simplified Chinese, page mark "zh", casino form opened with lang=zh-CN.
-   Step 1 asks for a name and a Ugandan mobile number. Step 2 is the casino's own sign-up form in a frame:
+   Step 1 asks for a WeChat contact (a WeChat ID, or a mobile number WeChat is on) and, if they like, a Ugandan mobile number. No name. Step 2 is the casino's own sign-up form in a frame:
    nothing typed in it can be seen or kept here.
-   The number goes to /number. Cloudflare's hidden check runs while the visitor types and never holds the button:
+   Both go to /contact, which keeps the WeChat contact in its own list and the Ugandan number in the number list. Cloudflare's hidden check runs while the visitor types and never holds the button:
    a number sent before the check is done is stored as unchecked, and the check follows it.
    Counted in hits as kind "form" (page mark first, then seconds since the page was first on screen):
    touch (first box), bad (box refused), gave (button pressed, how the boxes were filled), kept or lost (number stored),
@@ -69,11 +69,11 @@ footer{color:#544A78}footer a{color:inherit}
 (function () {
   "use strict";
   var V = "zh", JOIN = "https://goldentripod.bet/sign-up?invite_code=8Ei62oMqIaXU&lang=zh-CN&src=zh", KEY = "0x4AAAAAAHJUBNHaRiGXyyMA";
-  var CONSENT = "JD8888 将通过 WhatsApp 或短信联系此号码。";
+  var CONSENT = "JD8888 将通过微信或此号码联系您。";
   var C = window.JD_CONFIG = { hits: "/hit", v: V };
   var KEYS = ["src", "pa", "exo", "z", "sz", "c", "b", "s", "utm_source", "utm_medium", "utm_campaign", "utm_content"];
   var TEST = location.hostname !== "jd8888ug.pages.dev", q = new URLSearchParams(location.search), mode = TEST ? q.get("check") || "" : "", d = {};
-  var $ = function (i) { return document.getElementById(i); }, form = $("f"), nm = $("n"), ph = $("p"), trap = $("w"), two = $("two"), full = $("full"), net = navigator.connection || {};
+  var $ = function (i) { return document.getElementById(i); }, form = $("f"), wx = $("x"), ph = $("p"), trap = $("w"), two = $("two"), full = $("full"), net = navigator.connection || {};
   try { d = JSON.parse(sessionStorage.getItem("jdb") || "{}") || {}; } catch (e) {}
   KEYS.forEach(function (k) { var v = q.get(k); if (v && !/[{}$]/.test(v)) d[k] = v.slice(0, 800); });
   if (TEST) d.src = "selftest";
@@ -103,9 +103,9 @@ footer{color:#544A78}footer a{color:inherit}
   (function () { var h = ""; try { h = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {} log("ref", h.slice(0, 50) || "none"); })();
 
   /* How each box was filled: t typed, p pasted, a filled in by the phone, s by a script. The text itself is never logged. */
-  var how = { n: {}, p: {} }, taps = 0, tt = 0, armed = false, ours = false;
-  [nm, ph].forEach(function (i) {
-    function first() { if (!tt) { tt = Date.now(); f("touch|" + (i === nm ? "name" : "phone") + "|" + since(t0)); } arm(); }
+  var how = { x: {}, p: {} }, taps = 0, tt = 0, armed = false, ours = false;
+  [wx, ph].forEach(function (i) {
+    function first() { if (!tt) { tt = Date.now(); f("touch|" + (i === wx ? "wechat" : "phone") + "|" + since(t0)); } arm(); }
     i.addEventListener("focus", function () { if (!ours) first(); });
     i.addEventListener("input", function (e) {
       var k = !e.isTrusted ? "s" : /Paste|Drop/.test(e.inputType || "") ? "p" : !e.inputType || e.inputType === "insertReplacementText" ? "a" : "t", o = how[i.id];
@@ -119,31 +119,36 @@ footer{color:#544A78}footer a{color:inherit}
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (gone) return;
-    var name = nm.value.trim().replace(/\s+/g, " "), num = ph.value.replace(/\D/g, "").replace(/^(00)?256/, "").replace(/^0/, "");
-    var n1 = name.replace(/[\s\d!-@\[-`{-~]/g, "").length < 2 && !/[\u3400-\u9fff]/.test(name), p1 = !/^7\d{8}$/.test(num);
-    wrong(nm, n1 ? "请输入姓名" : "");
-    wrong(ph, p1 ? (num ? "请检查号码" : "请输入手机号码") : "");
-    if (n1) f("bad|name|" + name.length);
+    var raw = wx.value.trim(), flat = raw.replace(/[\s-]/g, ""), dig = flat.replace(/\D/g, ""), wk = "", wv = "";
+    if (/^(\+?86|0086)?1[3-9]\d{9}$/.test(flat)) { wk = "cn"; wv = "+86" + dig.slice(-11); }
+    else if (/^(\+?256|00256|0)?7\d{8}$/.test(flat)) { wk = "ug"; wv = "+256" + dig.slice(-9); }
+    else if (/^[a-zA-Z][-_a-zA-Z0-9]{5,19}$/.test(raw)) { wk = "id"; wv = raw; }
+    var typed = ph.value.trim(), num = typed.replace(/\D/g, "").replace(/^(00)?256/, "").replace(/^0/, "");
+    var x1 = !wk, p1 = !!typed && !/^7\d{8}$/.test(num);
+    wrong(wx, x1 ? (raw ? "请检查微信号" : "请输入微信号") : "");
+    wrong(ph, p1 ? "请检查号码" : "");
+    if (x1) f("bad|wechat|" + raw.length);
     if (p1) f("bad|phone|" + num.length + "|" + (num.charAt(0) || "-"));
-    if (n1 || p1) { ours = true; (n1 ? nm : ph).focus(); ours = false; return; }
-    var h = "n:" + filled(nm) + " p:" + filled(ph) + " x" + taps + (navigator.webdriver ? " wd" : "");
+    if (x1 || p1) { ours = true; (x1 ? wx : ph).focus(); ours = false; return; }
+    if (!typed) num = "";
+    var h = "w:" + filled(wx) + " p:" + filled(ph) + " x" + taps + (navigator.webdriver ? " wd" : "");
     f("gave|" + since(t0) + "|" + since(tt) + "|" + h);
-    lead = { lid: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), page: location.pathname, page_v: V, name: name.slice(0, 80), phone: "+256" + num, trap: trap.value.slice(0, 80), how: h, secs_open: since(t0), secs_typing: since(tt), conn: [net.effectiveType || "", net.downlink == null ? "" : net.downlink].join(" ").trim(), source: source, campaign: d.c || "", ad: d.b || "", zone: d.z || "", subzone: d.sz || "", zone_type: d.s || "", click_id: d.pa || "", consent: CONSENT, token: token, err: err, mode: mode };
+    lead = { lid: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), page: location.pathname, page_v: V, name: "", wechat: wv, wechat_kind: wk, phone: num ? "+256" + num : "", trap: trap.value.slice(0, 80), how: h, secs_open: since(t0), secs_typing: since(tt), conn: [net.effectiveType || "", net.downlink == null ? "" : net.downlink].join(" ").trim(), source: source, campaign: d.c || "", ad: d.b || "", zone: d.z || "", subzone: d.sz || "", zone_type: d.s || "", click_id: d.pa || "", consent: CONSENT, token: token, err: err, mode: mode };
     store(queue().concat([bare(lead)]).slice(-3));
     push(lead, 0);
-    [nm, ph].forEach(function (i) { i.blur(); });
+    [wx, ph].forEach(function (i) { i.blur(); });
     arm(); step2();
   });
 
   /* The number stays on the phone until the server has it, and is sent again if the network drops. */
-  var Q = "jdn", lead, kept = {};
+  var Q = "jdz", lead, kept = {};
   function queue() { try { return JSON.parse(localStorage.getItem(Q) || "[]") || []; } catch (e) { return []; } }
   function store(l) { try { if (l.length) localStorage.setItem(Q, JSON.stringify(l)); else localStorage.removeItem(Q); } catch (e) {} }
   function bare(l) { var o = JSON.parse(JSON.stringify(l)); o.token = ""; return o; }
   function push(l, n) {
     var over = false, t = setTimeout(again, 12000);
     function again() { if (over) return; over = true; clearTimeout(t); if (n < 4) setTimeout(function () { push(l, n + 1); }, [1500, 5000, 15000, 40000][n]); else f("lost|" + n); }
-    post("/number", l).then(function (r) {
+    post("/contact", l).then(function (r) {
       if (over) return;
       if (!r.ok && r.status !== 400) return again();
       over = true; clearTimeout(t);
