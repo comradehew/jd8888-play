@@ -69,7 +69,7 @@ footer{padding-bottom:18px!important;color:#544A78;font-size:12.5px;line-height:
   }
   function step(v) { if (!told[v]) { told[v] = 1; log("step", v); } }
   log("view");
-  document.querySelectorAll("a[data-src]").forEach(function (a) { a.addEventListener("click", function () { step(a.getAttribute("data-src")); }); });
+  document.querySelectorAll("a[data-src]").forEach(function (a) { a.addEventListener("click", function () { var w = a.getAttribute("data-src"); step(w); if (w === "signup") (window.JDG = window.JDG || []).push("touch"); }); });
   help.addEventListener("click", function () {
     hp.hidden = !hp.hidden; help.setAttribute("aria-expanded", String(!hp.hidden));
     if (!hp.hidden) { step("help"); hp.scrollIntoView({ block: "nearest" }); }
@@ -84,5 +84,6 @@ footer{padding-bottom:18px!important;color:#544A78;font-size:12.5px;line-height:
 })();
 </script>
 <script src="../s.js" defer></script>
+<script src="../g.js" defer></script>
 </body>
 </html>

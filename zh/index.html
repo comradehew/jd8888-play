@@ -208,7 +208,7 @@ footer{color:#544A78}footer a{color:inherit}
   function finish() { fin = true; run(1, 0.4, "ease-out"); setTimeout(up, 450); }
   function onScreen() { if (gone && loaded && !shown && two.classList.contains("up") && document.visibilityState !== "hidden") { shown = true; f("open|" + since(gone)); } }
   window.addEventListener("blur", function () {
-    setTimeout(function () { if (shown && !touched && document.activeElement === frame) { touched = true; f("in|" + since(gone)); } }, 0);
+    setTimeout(function () { if (shown && !touched && document.activeElement === frame) { touched = true; f("in|" + since(gone)); (window.JDG = window.JDG || []).push("touch"); } }, 0);
   });
   full.href = JOIN;
   full.addEventListener("click", function (e) {
@@ -240,5 +240,6 @@ footer{color:#544A78}footer a{color:inherit}
 })();
 </script>
 <script src="../s.js" defer></script>
+<script src="../g.js" defer></script>
 </body>
 </html>
