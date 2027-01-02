@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JD8888</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E0B4B">
+<link rel="preconnect" href="https://goldentripod.bet">
+<style>
+@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(../fonts/archivo-latin-800-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:#F3F0FB;color:#241650;font:400 17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,.word,.btn{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800}
+.wrap{width:100%;max-width:440px;margin:0 auto;padding:0 20px}
+.top{background:#1E0B4B;color:#fff}.word{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;font-size:25px}.word svg{width:31px;height:22px}.word i{font-style:normal;color:#FFCF33}
+main{flex:1;padding-bottom:20px!important}
+h1{margin:28px 0 20px;font-size:34px;line-height:1.08;letter-spacing:-.02em;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:12px;border:2px solid #4A17A8;border-radius:14px;background:#4A17A8;color:#fff;font-size:23px;text-decoration:none;cursor:pointer}
+.btn:active{background:#38107F}
+.up{border-color:#FFC21A;background:#FFC21A;color:#2B1400}.up:active{background:#F0B000}
+.help{background:none;color:#4A17A8}.help:active{background:#E4DCF7}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.q button{min-height:54px;padding:6px 8px;border:2px solid #B9AEDD;border-radius:12px;background:#fff;color:#241650;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.q button[aria-expanded=true]{border-color:#4A17A8;background:#E4DCF7}
+.a{margin-top:12px;padding:14px 16px;border-radius:12px;background:#fff}.a p+p,.a ol+p{margin-top:8px}.a ol{padding-left:22px}.a li+li{margin-top:5px}
+a:focus-visible,button:focus-visible{outline:3px solid #6A25D9;outline-offset:3px}
+footer{padding-bottom:18px!important;color:#544A78;font-size:12.5px;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><p class="word"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24 L1 6 L11 14 L20 2 L29 14 L39 6 L37 24 Z" fill="#FFCF33"/><rect x="3" y="24" width="34" height="3.5" rx="1.5" fill="#FFCF33"/></svg><span>JD<i>8888</i></span></p></header>
+<main class="wrap">
+<h1>Welcome back</h1>
+<a class="btn" data-src="login" href="https://goldentripod.bet/login?invite_code=8Ei62oMqIaXU&amp;src=back">Log in</a>
+<a class="btn up" data-src="signup" href="https://goldentripod.bet/sign-up?invite_code=8Ei62oMqIaXU&amp;src=back">Sign up</a>
+<button class="btn help" id="help" type="button" aria-expanded="false" aria-controls="hp">Help</button>
+<section id="hp" hidden>
+<div class="q">
+<button type="button" aria-expanded="false" aria-controls="signing">Signing up</button>
+<button type="button" aria-expanded="false" aria-controls="password">Password</button>
+<button type="button" aria-expanded="false" aria-controls="money">Putting money in</button>
+<button type="button" aria-expanded="false" aria-controls="looking">Just looking</button>
+</div>
+<div class="a" id="signing" hidden><p>Pick an account name and a password. Tick the T&amp;C box. Tap Register.</p></div>
+<div class="a" id="password" hidden><p>6 to 20 characters, with a capital letter, a small letter and a number.</p><p>Forgot it? Tap Log in, then Forgot password.</p></div>
+<div class="a" id="money" hidden><ol><li>Log in and tap Deposit.</li><li>Add your phone. A code comes by SMS.</li><li>Make a payment password.</li><li>Add your real name, birth date and mobile money number.</li><li>Pay from UGX 1,000 with your PIN.</li></ol><p>The first time can take 10 minutes.</p></div>
+<div class="a" id="looking" hidden><p>Sign up and get UGX 5,000 free to play.</p></div>
+</section>
+</main>
+<footer class="wrap"><p>25+. Gambling can be addictive.</p></footer>
+<script>
+/* For people who already left a number, so this page asks for nothing.
+   Counted in hits: view, then kind "step" with src back|login, back|signup, back|help and back|help-signing, -password, -money, -looking,
+   each once per page load. Kind "tap" is left alone on purpose: it reports a conversion to PropellerAds. */
+(function () {
+  "use strict";
+  var V = "back", C = window.JD_CONFIG = { hits: "/hit", v: V }, d = {}, told = {};
+  var KEYS = ["src", "pa", "exo", "z", "sz", "c", "b", "s", "utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var q = new URLSearchParams(location.search), help = document.getElementById("help"), hp = document.getElementById("hp"), qs = hp.querySelectorAll(".q button");
+  try { d = JSON.parse(sessionStorage.getItem("jdb") || "{}") || {}; } catch (e) {}
+  KEYS.forEach(function (k) { var v = q.get(k); if (v && !/[{}$]/.test(v)) d[k] = v.slice(0, 800); });
+  if (location.hostname !== "jd8888ug.pages.dev") d.src = "selftest";
+  try { sessionStorage.setItem("jdb", JSON.stringify(d)); } catch (e) {}
+  function log(kind, val) {
+    var o = JSON.stringify({ kind: kind, page: location.pathname, zone: d.z || "", subzone: d.sz || "", ad: d.b || "", zone_type: d.s || "", click_id: d.pa || "", src: V + (val ? "|" + val : ""), campaign: d.c || "", source: d.src || d.utm_source || (d.pa ? "propellerads" : "direct") });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(C.hits, new Blob([o], { type: "application/json" }))) return; } catch (e) {}
+    try { fetch(C.hits, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: o }).catch(function () {}); } catch (e) {}
+  }
+  function step(v) { if (!told[v]) { told[v] = 1; log("step", v); } }
+  log("view");
+  document.querySelectorAll("a[data-src]").forEach(function (a) { a.addEventListener("click", function () { step(a.getAttribute("data-src")); }); });
+  help.addEventListener("click", function () {
+    hp.hidden = !hp.hidden; help.setAttribute("aria-expanded", String(!hp.hidden));
+    if (!hp.hidden) { step("help"); hp.scrollIntoView({ block: "nearest" }); }
+  });
+  qs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-expanded") !== "true", id = b.getAttribute("aria-controls");
+      qs.forEach(function (x) { var y = on && x === b; x.setAttribute("aria-expanded", String(y)); document.getElementById(x.getAttribute("aria-controls")).hidden = !y; });
+      if (on) { step("help-" + id); document.getElementById(id).scrollIntoView({ block: "nearest" }); }
+    });
+  });
+})();
+</script>
+<script src="../s.js" defer></script>
+</body>
+</html>
